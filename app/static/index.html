@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MediOps AI</title>
+<link rel="stylesheet" href="/static/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<aside>
+  <div class="brand"><span class="logo">✚</span> MediOps <b>AI</b></div>
+  <nav>
+    <a data-view="dashboard" class="active">Dashboard</a>
+    <a data-view="inventory">Inventory</a>
+    <a data-view="forecast">Demand Forecast</a>
+    <a data-view="expiry">Expiry &amp; Wastage</a>
+    <a data-view="procurement">Procurement</a>
+    <a data-view="research">Research</a>
+  </nav>
+  <button class="ghost" id="reseed">Reset demo data</button>
+</aside>
+
+<main>
+  <!-- Dashboard -->
+  <section id="dashboard" class="view active">
+    <h1>Operations overview</h1>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card"><h3>AI insights</h3><ul id="insights" class="insights"></ul></div>
+      <div class="card"><h3>Stock status</h3><canvas id="statusChart" height="220"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Inventory -->
+  <section id="inventory" class="view">
+    <div class="head"><h1>Inventory</h1><button id="addMedBtn">+ Add medicine</button></div>
+    <form id="addMedForm" class="card form hidden">
+      <input name="name" placeholder="Name" required />
+      <input name="category" placeholder="Category" />
+      <input name="unit" placeholder="Unit (tablet, vial…)" />
+      <input name="unit_cost" type="number" step="0.01" placeholder="Unit cost ₹" />
+      <input name="reorder_level" type="number" placeholder="Reorder level" />
+      <input name="lead_time_days" type="number" placeholder="Lead time (days)" />
+      <input name="supplier" placeholder="Supplier" />
+      <button>Save</button>
+    </form>
+    <div class="card"><table id="invTable"></table></div>
+    <div id="medDetail" class="card hidden"></div>
+  </section>
+
+  <!-- Forecast -->
+  <section id="forecast" class="view">
+    <div class="head"><h1>Demand forecast</h1>
+      <div><select id="fcMed"></select>
+      <select id="fcHorizon"><option>14</option><option selected>30</option><option>60</option><option>90</option></select></div>
+    </div>
+    <div class="kpis" id="fcStats"></div>
+    <div class="card"><canvas id="fcChart" height="110"></canvas></div>
+  </section>
+
+  <!-- Expiry -->
+  <section id="expiry" class="view">
+    <div class="head"><h1>Expiry &amp; wastage</h1>
+      <select id="expDays"><option>30</option><option>60</option><option selected>90</option><option>180</option></select></div>
+    <div class="card"><table id="expTable"></table></div>
+  </section>
+
+  <!-- Procurement -->
+  <section id="procurement" class="view">
+    <div class="head"><h1>Procurement</h1><button id="createPO">Generate draft POs</button></div>
+    <div class="card"><h3>Recommendations</h3><table id="procTable"></table></div>
+    <div class="card"><h3>Purchase orders</h3><table id="poTable"></table></div>
+  </section>
+
+  <!-- Research -->
+  <section id="research" class="view">
+    <h1>Medical research assistant</h1>
+    <form id="resForm" class="search">
+      <input id="resQ" placeholder="e.g. metformin cardiovascular outcomes" required />
+      <button>Search PubMed</button>
+    </form>
+    <div id="resOut"></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
